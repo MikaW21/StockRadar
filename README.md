@@ -1,52 +1,57 @@
 # StockRadar 股市雷达
 
-**Windows 上的 A 股看盘助手，支持批量导入自选股、全市场扫描和桌面预警。**
+**Windows 上的 A 股看盘助手。** 在一张盘面里浏览自选股、查看分时和 K 线、对照四只股票。切回常用看盘软件后，StockRadar 可以继续扫描和提醒。
 
-在东方财富、益盟操盘手等软件里看盘时，可以让 StockRadar 在后台盯着一整组股票。例如，设置一条「股价上穿 20 日均线」的规则，范围选「仅导入自选」。当名单中的股票触发规则时，桌面会弹出股票名称、代码和价格。你可以从弹窗复制代码，回到常用的看盘软件里核对。
+**[1.8 版](https://github.com/MikaW21/StockRadar/releases/tag/v1.8.0)**　[下载 StockRadar.exe](https://github.com/MikaW21/StockRadar/releases/download/v1.8.0/StockRadar.exe)　·　[下载完整 ZIP](https://github.com/MikaW21/StockRadar/releases/download/v1.8.0/StockRadar-1.8.zip)　·　[使用手册](StockRadar-1.8/README.md)　·　[看盘联动指南](StockRadar-1.8/docs/联动指南.md)
 
-**1.6 版**　[下载 StockRadar.exe](https://github.com/MikaW21/StockRadar/raw/main/StockRadar-1.6/StockRadar.exe)　·　[下载含源码的完整 ZIP](https://github.com/MikaW21/StockRadar/raw/main/StockRadar-1.6.zip)　·　[查看使用手册](StockRadar-1.6/README.md)
+适用于 64 位 Windows 10 / 11，需 .NET Framework 4.8。直接运行 EXE 即可。完整 ZIP 另含源码、测试、构建脚本和说明。看盘、预警及 AI 窗口中的本地速览无需 API 密钥。
 
-适用于 64 位 Windows 10 / 11，需 .NET Framework 4.8。日常使用只需下载并双击 EXE，无需浏览器或额外安装插件。
+![StockRadar 1.8 深色行情页，左侧自选股和分时缩略图，右侧个股分时图](StockRadar-1.8/assets/home.png)
 
-![StockRadar 市场扫描界面，按导入自选筛选行情](StockRadar-1.6/assets/import-market.png)
+## 看盘时怎么用
 
-## 第一次使用
-
-1. **先试一次提醒。** 打开「模拟行情」，点击「模拟预警」查看效果。模拟行情使用虚拟股票，休市时也能测试。
-2. **导入自选股。** 从看盘软件导出名单，把文件拖入窗口，或点击「一键导入」粘贴列表。核对重复、未识别和新增数量后确认。上千只股票建议导出完整文件，直接读取窗口只能识别可见内容。
-3. **选择要提醒的策略。** 切换到「腾讯行情」，在「高级模式 → 市场扫描 → 弹窗设置」里为指定策略打开「扫描」和「弹窗」。如果只关心这份名单，在策略范围里选「仅导入自选」。检查弹窗总开关，应用修改并点击「保存扫描设置」。
-4. **回到常用的看盘软件。** 将 StockRadar 最小化即可继续监控。需要回看时，打开「预警记录 → 查看市场信号」，按日期、代码或策略筛选。
-
-| 导入前核对名单 | 命中策略时的桌面弹窗 |
+| 想做什么 | 操作 |
 | --- | --- |
-| ![导入预览，区分新增、已有、重复和未识别记录](StockRadar-1.6/assets/import-preview.png) | ![示例弹窗，显示股票名称、代码、价格和命中条件](StockRadar-1.6/assets/market-popup.png) |
+| 按顺序翻看自选 | 在「行情」按 F6，按 ↑↓ 切股。直接敲代码或用 Ctrl+F 搜索，按 Enter 选中首行 |
+| 看同一周期的不同股票 | 选日 K 或分钟 K 后在左侧换股。F5 在分时与日 K 之间切换，点「K 线」或在股票行按 Enter 放大 |
+| 复盘一段走势 | 滚轮缩放、拖动平移，← → 查看相邻 K 线的开高低收与成交量，Home 和 End 跳到首尾 |
+| 同时盯四只 | 按 Ctrl+4，按 Page Up 或 Page Down 换组。双击其中一格回到单股 |
+| 自定义盘面 | 拖动中间分隔条，双击恢复。点行距图标切紧凑模式，点日月图标切换深浅色 |
+| 核对外部行情 | 右键「扫描」或「热门」里的股票，打开东方财富或同花顺个股网页，也能只复制代码 |
 
-## 还可以做什么
+![四股同列，按当前列表顺序排布，单击选择，双击返回单股](StockRadar-1.8/assets/desk-four.png)
 
-| 场景 | 功能 |
+| 直接看日 K 和成交量 | 浅色盘面与紧凑行距 |
 | --- | --- |
-| 管理大批自选股 | 支持 CSV、TXT、TSV、XLSX 和文本型 BLK、EBK。导入名单与最多 50 只重点监控股分开管理。 |
-| 自定义扫描 | 按板块或名单限定范围，组合均线、涨跌幅、成交额、突破前高等条件，选择满足全部或任意条件。 |
-| 减少打扰 | 分别设置弹窗、提示音和语音提醒，调整冷却时间、通知位置和字号。切回简洁模式会保留已保存的规则。 |
-| 跟随看盘 | 可选开启窗口识别、框选代码或快捷键，用置顶小窗查看当前股票。具体兼容性取决于看盘软件版本和显示方式。 |
-| 查看和复盘 | 查看日 K、分钟 K 线和信号记录，按条件筛选后导出 CSV。 |
+| [![日 K、成交量和均线](StockRadar-1.8/assets/desk-daily.png)](StockRadar-1.8/assets/desk-daily.png) | [![浅色紧凑视图](StockRadar-1.8/assets/desk-light.png)](StockRadar-1.8/assets/desk-light.png) |
 
-## 数据与隐私
+## 从自选名单到桌面预警
 
-- 自选股、设置和预警记录保存在本机 `%LOCALAPPDATA%\StockRadar`。自动跟随、剪贴板识别和快捷键默认关闭。手动框选在本机识别，不保存截图。
-- 联网查询会向第三方行情源发送所查询的股票代码。免费行情可能延迟、缺失或被限流，休市时显示最近快照。请核对报价时间和数据来源。
-- StockRadar 独立运行，不操作交易账户，也不自动下单。弹窗只表示所设条件被触发，示例截图仅用于演示。
+1. 从常用看盘软件导出 CSV、TXT、TSV 或 XLSX，拖入 StockRadar 并核对识别结果。导入名单最多 10,000 只，重点列表最多 50 只。
+2. 切到「腾讯行情」，在「扫描 → 导入自选」看报价。需要提醒时进入「高级模式 → 扫描 → 弹窗设置」，选择规则，开启「扫描」和「弹窗」，核对范围和总开关，保存设置。
+3. 从「预警」回查触发时间、股票和条件。第一次试用也可以切到「模拟行情」，点击「模拟预警」检查桌面通知效果。
 
-## 源码与校验
+[批量导入预览](StockRadar-1.8/assets/import-preview.png) · [热门与资金](StockRadar-1.8/assets/preview.png) · [弹窗示例](StockRadar-1.8/assets/market-popup.png) · [历史记录](StockRadar-1.8/assets/event-history.png)
 
-[WPF 桌面端](StockRadar-1.6/src/) · [Go 扫描引擎](StockRadar-1.6/scanner/) · [构建与测试说明](StockRadar-1.6/README.md#源码与构建)
+## 看盘联动和 AI 解读
 
-<details>
-<summary>查看 1.6 版下载文件的 SHA-256 校验值</summary>
+- **跟随其他软件**　点左侧「联动」，选允许读取的来源，先测试两只股票再打开跟随。支持同花顺、通达信、东方财富和益盟的窗口识别，实际效果取决于客户端版本和界面。默认关闭自动跟随，程序不会修改对方的自选股。
+- **问当前股票**　从分时、K 线、跟随小窗或预警进入「AI 解读」。先查看本地数据，核对股票、时间、来源和图表周期。查看过的快照会保留，点「刷新」后才重新读取。
+- **费用和隐私**　在线提问需自行配置 OpenAI API 密钥，按平台用量计费。仅主动发送时提交当前股票的相关快照、问题和有限的对话上下文。不会自动上传截图、整份自选名单或密钥文件。详见[使用说明](StockRadar-1.8/README.md)。
 
-| 文件 | SHA-256 |
+[联动设置](StockRadar-1.8/assets/link-settings.png) · [跟随小窗](StockRadar-1.8/assets/follow.png) · [AI 本地速览](StockRadar-1.8/assets/ai-market.png) · [发送前核对](StockRadar-1.8/assets/ai-evidence.png)
+
+## 升级与校验
+
+如果发布页加载较慢，也可以从仓库直接下载 [EXE](https://github.com/MikaW21/StockRadar/raw/main/StockRadar-1.8/StockRadar.exe) 或 [ZIP](https://github.com/MikaW21/StockRadar/raw/main/StockRadar-1.8.zip)。退出旧版，启动 1.8。首次使用会尝试沿用旧版设置和名单。本机数据位于 `%LOCALAPPDATA%\StockRadar`，发布包不含个人数据。可保留[旧版 1.6](StockRadar-1.6/README.md)作对照。
+
+本版 EXE 未做代码签名，Windows 可能显示未知发布者。可用 PowerShell 的 `Get-FileHash -LiteralPath .\StockRadar.exe -Algorithm SHA256` 核对下载文件是否与本版一致。
+
+| 1.8 文件 | SHA-256 |
 | --- | --- |
-| StockRadar.exe | `8ABF86F9E34FE18F1A4A4AA867C7D62B8EBB54E1E61BA18B740DD278E7951A38` |
-| StockRadar-1.6.zip | `B0FBE6814C5B11466F187DF7B413C2D35319EAFB7D95284789F25594176CFA63` |
+| StockRadar.exe | `09DE3FCB3DE3A62B8286D7FF027C04275DB47E962427C68BF96920429BC9EAFE` |
+| StockRadar-1.8.zip | `70F7251009F4A2978955F5AF5BA29842247B61E8717F9A23847DE4BF29FF1B42` |
 
-</details>
+[桌面端源码](StockRadar-1.8/src) · [扫描引擎](StockRadar-1.8/scanner) · [测试](StockRadar-1.8/tests) · [构建与打包脚本](StockRadar-1.8/scripts)
+
+> 行情可能延迟或缺失，图表示例为测试时的快照。请核对报价时间和数据来源。软件不接入交易账户，不执行买卖操作。AI 输出仅供理解数据，不构成投资建议。StockRadar 独立开发，与所列客户端厂商无官方合作关系。

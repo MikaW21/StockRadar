@@ -1,0 +1,253 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="StockRadar · AI 看盘" Width="462" Height="700" MinWidth="404" MinHeight="454"
+ WindowStartupLocation="Manual" FontFamily="Microsoft YaHei UI, Microsoft YaHei" FontSize="13"
+ Foreground="#19283F" Background="#F3F6FB" UseLayoutRounding="True" TextOptions.TextRenderingMode="Grayscale">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="Foreground" Value="#314A69"/>
+   <Setter Property="BorderBrush" Value="#D6E0F0"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="10,5"/>
+   <Setter Property="Height" Value="31"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Grid>
+       <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="6"/>
+       <Border x:Name="Tint" CornerRadius="6" Background="#406BF4" Opacity="0"/>
+       <Border x:Name="Focus" CornerRadius="6" BorderBrush="#7195F0" BorderThickness="2" Opacity="0"/>
+       <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tint" Property="Opacity" Value=".11"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tint" Property="Opacity" Value=".22"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="Opacity" Value="1"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Main" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#5145CD"/>
+   <Setter Property="BorderBrush" Value="#5145CD"/>
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="FontWeight" Value="DemiBold"/>
+  </Style>
+  <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#44618A"/>
+   <Setter Property="Padding" Value="7,3"/>
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Height" Value="27"/>
+  </Style>
+  <Style x:Key="Cap" TargetType="Button" BasedOn="{StaticResource Quiet}">
+   <Setter Property="Foreground" Value="#E7EDFF"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Height" Value="30"/>
+   <Setter Property="Margin" Value="3,0,0,0"/>
+  </Style>
+  <Style x:Key="Soft" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="12"/>
+   <Setter Property="Foreground" Value="#586D88"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="LineHeight" Value="19"/>
+  </Style>
+  <Style x:Key="Label" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="FontWeight" Value="DemiBold"/>
+   <Setter Property="Margin" Value="0,14,0,7"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="IsUndoEnabled" Value="False"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Foreground" Value="#1F324B"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="SelectionBrush" Value="#8874F6"/>
+   <Setter Property="Padding" Value="0"/>
+  </Style>
+  <Style x:Key="Field" TargetType="Border">
+   <Setter Property="Background" Value="White"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="BorderBrush" Value="#BCCEE5"/>
+   <Setter Property="CornerRadius" Value="6"/>
+   <Setter Property="Padding" Value="9,0"/>
+   <Setter Property="Height" Value="36"/>
+   <Style.Triggers>
+    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#6E6BE5"/></Trigger>
+   </Style.Triggers>
+  </Style>
+ </Window.Resources>
+ <Border BorderBrush="#AABBD4" BorderThickness="1" Background="#F3F6FB">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="47"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <DockPanel LastChildFill="True" Background="#152942">
+   <StackPanel x:Name="TitleKeys" Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,8,0">
+    <Button x:Name="Pin" Content="置顶" Style="{StaticResource Cap}" ToolTip="始终显示在其他窗口前面"/>
+    <Button x:Name="Config" Content="AI 设置" Style="{StaticResource Cap}"/>
+    <Button x:Name="Close" Style="{StaticResource Cap}" Width="32" ToolTip="关闭" AutomationProperties.Name="关闭">
+     <Path Data="M 1,1 L 12,12 M 12,1 L 1,12" Stroke="#EDF1F9" StrokeThickness="1.5"/>
+    </Button>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" Margin="16,0,0,0">
+    <Path Data="M10,1 Q11,9 19,10 Q11,11 10,19 Q9,11 1,10 Q9,9 10,1 Z M18,0 V6 M15,3 H21"
+       Stroke="#CDC9FF" StrokeThickness="1.6" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+    <TextBlock Text="AI 看盘" Foreground="White" FontSize="16" FontWeight="DemiBold" Margin="9,0,9,0" VerticalAlignment="Center"/>
+    <TextBlock Text="StockRadar" FontFamily="Segoe UI" Foreground="#A6B9D3" FontSize="12" VerticalAlignment="Center"/>
+   </StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1" x:Name="Desk">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+   </Grid.RowDefinitions>
+   <Border Padding="16,11,16,9" Background="White" BorderBrush="#DFE6F1" BorderThickness="0,0,0,1">
+    <StackPanel>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" x:Name="Follow" Style="{StaticResource Quiet}" Background="#EDF2FF" Foreground="#2857B0" Content="跟随选股"/>
+      <TextBlock x:Name="Code" DockPanel.Dock="Right" VerticalAlignment="Center" FontFamily="Segoe UI" Foreground="#60748E" Margin="5,0,10,0"/>
+      <TextBlock x:Name="StockTitle" FontSize="19" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontWeight="DemiBold"/>
+     </DockPanel>
+     <DockPanel Margin="0,3,0,0">
+      <Button x:Name="Evidence" Style="{StaticResource Quiet}" Content="查看数据" DockPanel.Dock="Right" ToolTip="查看本轮将提供给模型的单股数据"/>
+      <Button x:Name="Official" Style="{StaticResource Quiet}" Content="官网行情" DockPanel.Dock="Right"/>
+      <TextBlock x:Name="Quote" FontFamily="Segoe UI, Microsoft YaHei UI" FontWeight="DemiBold" FontSize="20" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+     <TextBlock x:Name="AsOf" Foreground="#536981" FontSize="12" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </Border>
+   <ScrollViewer x:Name="Scroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="14,0,14,10">
+    <StackPanel x:Name="Transcript">
+     <DockPanel Margin="1,10,0,6">
+      <Button x:Name="Reset" Content="清空对话" DockPanel.Dock="Right" Style="{StaticResource Quiet}"/>
+      <Button x:Name="Reload" Content="刷新" DockPanel.Dock="Right" Style="{StaticResource Quiet}"/>
+      <TextBlock Text="本地速览" VerticalAlignment="Center" FontSize="14" FontWeight="DemiBold"/>
+     </DockPanel>
+     <Border CornerRadius="9" Background="White" Padding="13,12" BorderBrush="#DCE4EF" BorderThickness="1">
+      <StackPanel>
+       <TextBlock x:Name="Brief" TextWrapping="Wrap" FontSize="14" LineHeight="22"/>
+       <StackPanel x:Name="Range" Margin="0,8,0,0">
+        <Grid Height="12" Margin="4,0,4,0">
+         <Border Height="4" CornerRadius="2" Background="#E6EBF5"/>
+         <Border x:Name="PriceBand" HorizontalAlignment="Left" Height="4" CornerRadius="2" Background="#A4B5EC"/>
+         <Ellipse x:Name="PricePoint" HorizontalAlignment="Left" Width="10" Height="10" Stroke="White" StrokeThickness="1.5"/>
+        </Grid>
+        <DockPanel Margin="0,2,0,0">
+         <TextBlock x:Name="RangeHigh" Style="{StaticResource Soft}" DockPanel.Dock="Right"/>
+         <TextBlock x:Name="RangeLow" Style="{StaticResource Soft}" DockPanel.Dock="Left"/>
+         <TextBlock x:Name="RangeValue" Style="{StaticResource Soft}" TextAlignment="Center"/>
+        </DockPanel>
+       </StackPanel>
+       <UniformGrid Rows="1" Columns="3" Margin="0,10,0,0">
+        <StackPanel><TextBlock Text="分时量比" Style="{StaticResource Soft}"/><TextBlock x:Name="Ratio" FontSize="15" FontWeight="DemiBold"/></StackPanel>
+        <StackPanel><TextBlock Text="MA20 暂估" Style="{StaticResource Soft}"/><TextBlock x:Name="MA" FontSize="15" FontWeight="DemiBold"/></StackPanel>
+        <StackPanel><TextBlock Text="净流入估算" Style="{StaticResource Soft}"/><TextBlock x:Name="Net" FontSize="15" FontWeight="DemiBold" TextTrimming="CharacterEllipsis"/></StackPanel>
+       </UniformGrid>
+       <Border Background="#F0F5FF" Padding="9,6" CornerRadius="5" Margin="0,11,0,0">
+        <TextBlock x:Name="LastAlert" Foreground="#355783" TextWrapping="Wrap" FontSize="12" LineHeight="19" MaxHeight="57" TextTrimming="CharacterEllipsis"/>
+       </Border>
+       <Grid x:Name="DemoChart" Height="134" Visibility="Collapsed" Margin="0,11,0,1"/>
+      </StackPanel>
+     </Border>
+     <Border x:Name="Welcome" CornerRadius="8" Background="#EDEBFF" Padding="13,10" Margin="0,10,0,0">
+      <StackPanel>
+       <TextBlock x:Name="WelcomeTitle" Foreground="#463CA6" FontWeight="DemiBold" FontSize="14" TextWrapping="Wrap"/>
+       <TextBlock x:Name="WelcomeNote" Style="{StaticResource Soft}" Margin="0,5,0,0" Foreground="#4A5078"/>
+      </StackPanel>
+     </Border>
+     <StackPanel x:Name="Chat"/>
+    </StackPanel>
+   </ScrollViewer>
+   <Border Grid.Row="2" Background="White" BorderBrush="#DCE4EF" BorderThickness="0,1,0,0" Padding="14,10,14,9">
+    <StackPanel>
+     <UniformGrid x:Name="Suggestions" Rows="1" Columns="3" Margin="-3,0,-3,8">
+      <Button x:Name="Overview" Margin="3,0" Content="看懂盘面"/>
+      <Button x:Name="Risk" Margin="3,0" Content="风险在哪"/>
+      <Button x:Name="Explain" Margin="3,0" Content="解读预警"/>
+     </UniformGrid>
+     <Border x:Name="Composer" Style="{StaticResource Field}" Height="68" Padding="10,7">
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="Send" Content="发送" Style="{StaticResource Main}" VerticalAlignment="Bottom" MinWidth="68" Margin="8,0,0,0"/>
+       <Grid>
+        <TextBlock x:Name="Placeholder" FontSize="13" Foreground="#74869F" TextWrapping="Wrap" IsHitTestVisible="False" Margin="2,2,0,0"/>
+        <TextBox x:Name="Question" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"
+          VerticalScrollBarVisibility="Auto" MaxLength="800" AutomationProperties.Name="输入看盘问题" SpellCheck.IsEnabled="False"/>
+       </Grid>
+      </DockPanel>
+     </Border>
+     <TextBlock x:Name="Status" Margin="1,6,0,0" Style="{StaticResource Soft}" TextTrimming="CharacterEllipsis" MaxHeight="40"/>
+     <TextBlock x:Name="Usage" FontSize="12" Foreground="#61728D" Margin="1,3,0,0" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Grid x:Name="Settings" Grid.Row="1" Background="White" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <ScrollViewer x:Name="SettingsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20,16,20,12">
+    <StackPanel>
+     <DockPanel>
+      <Button x:Name="GetKey" Content="获取密钥 ↗" Style="{StaticResource Quiet}" DockPanel.Dock="Right" ToolTip="打开 platform.openai.com/api-keys"/>
+      <TextBlock Text="连接 OpenAI" FontSize="19" FontWeight="DemiBold"/>
+     </DockPanel>
+     <TextBlock Text="使用你自己的 OpenAI API 密钥。API 单独计费，保存设置不会发出请求。" Style="{StaticResource Soft}" Margin="0,6,0,0"/>
+     <TextBlock Style="{StaticResource Label}" Text="API 密钥"/>
+     <Border Style="{StaticResource Field}">
+      <Grid>
+       <TextBlock x:Name="KeyHint" Text="粘贴以 sk- 开头的密钥" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="#6E819C"/>
+       <PasswordBox x:Name="Key" MaxLength="512" Padding="0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" AutomationProperties.Name="API 密钥"/>
+      </Grid>
+     </Border>
+     <TextBlock Style="{StaticResource Soft}" Margin="0,5,0,0" Text="由当前 Windows 账户加密保存。密钥和对话均不写入设置备份。"/>
+     <TextBlock Style="{StaticResource Label}" Text="模型名称"/>
+     <Border Style="{StaticResource Field}">
+      <TextBox x:Name="Model" MaxLength="128" AutomationProperties.Name="模型名称"/>
+     </Border>
+     <TextBlock Style="{StaticResource Soft}" Margin="0,5,0,0" Text="可填写账号支持的 Responses API 文本模型。"/>
+     <DockPanel Margin="0,14,0,2">
+      <Border DockPanel.Dock="Right" Style="{StaticResource Field}" Width="75">
+       <TextBox x:Name="Limit" AutomationProperties.Name="每日请求上限" MaxLength="3" TextAlignment="Center"/>
+      </Border>
+      <TextBlock Text="每日请求上限（1 – 500 次）" FontSize="14" FontWeight="DemiBold" VerticalAlignment="Center"/>
+     </DockPanel>
+     <TextBlock x:Name="Meter" Style="{StaticResource Soft}" Margin="0,6,0,0"/>
+     <Border Background="#F0F5FF" CornerRadius="7" Padding="12,9" Margin="0,13,0,0">
+      <StackPanel>
+       <TextBlock Text="发送哪些数据" FontWeight="DemiBold" Foreground="#284C87"/>
+       <TextBlock Style="{StaticResource Soft}" Margin="0,4,0,0" Text="点击发送后，将单只股票快照、问题和最近最多 3 轮对话发给 OpenAI。切换股票只更新本地数据。请勿输入账户、密码或个人信息。"/>
+       <TextBlock Style="{StaticResource Soft}" Margin="0,4,0,0" Text="不上传截图或自选名单。对话仅在本机内存中保留，服务端数据处理以 OpenAI 政策为准。"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+   <StackPanel Grid.Row="1" Margin="20,4,20,15">
+    <TextBlock x:Name="SettingsNotice" Style="{StaticResource Soft}" Foreground="#AC481A" Margin="0,0,0,9"/>
+    <DockPanel>
+     <Button x:Name="Save" Content="保存设置" Style="{StaticResource Main}" DockPanel.Dock="Right" MinWidth="92"/>
+     <Button x:Name="Back" Content="返回" DockPanel.Dock="Right" Margin="0,0,8,0"/>
+     <Button x:Name="Delete" Content="删除密钥" Foreground="#B43940" HorizontalAlignment="Left" Style="{StaticResource Quiet}"/>
+    </DockPanel>
+   </StackPanel>
+  </Grid>
+  <Grid x:Name="Details" Grid.Row="1" Background="White" Visibility="Collapsed">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel Margin="17,16,17,12">
+    <TextBlock Text="本轮数据预览" FontSize="18" FontWeight="DemiBold"/>
+    <TextBlock x:Name="DataScope" Style="{StaticResource Soft}" Margin="0,7,0,0"/>
+   </StackPanel>
+   <Border Grid.Row="1" Margin="16,0" Padding="11,9" CornerRadius="7" Background="#F3F6FB">
+    <TextBox x:Name="DataText" TextWrapping="Wrap" IsReadOnly="True" VerticalContentAlignment="Top"
+       VerticalScrollBarVisibility="Auto" TextBlock.LineHeight="24" FontSize="13"/>
+   </Border>
+   <DockPanel Margin="16,12,16,16" Grid.Row="2">
+    <Button x:Name="Return" DockPanel.Dock="Right" Style="{StaticResource Main}" Content="返回看盘"/>
+    <TextBlock VerticalAlignment="Center" Style="{StaticResource Soft}" Text="报价可能延迟，请在看盘软件核对。"/>
+   </DockPanel>
+  </Grid>
+ </Grid>
+ </Border>
+</Window>
